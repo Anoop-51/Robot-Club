@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotics Club Design Improvements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0a1428;
+      color: #ffffff;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    
+    h1, h2, h3 {
+      font-family: 'Orbitron', system-ui, sans-serif;
+      margin-bottom: 1rem;
+    }
+    
+    h1 {
+      text-align: center;
+      margin: 2rem 0;
+      background: linear-gradient(135deg, #5DA1FF, #9B56E3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 2.5rem;
+    }
+    
+    h2 {
+      margin-top: 3rem;
+      margin-bottom: 1.5rem;
+      color: #5DA1FF;
+      font-size: 1.8rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0 3rem;
+    }
+    
+    @media (max-width: 768px) {
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .card {
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card h3 {
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    
+    .label {
+      position: absolute;
+      top: 0;
+      right: 0;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      border-bottom-left-radius: 8px;
+    }
+    
+    .before .label {
+      background: #f43f5e;
+      color: white;
+    }
+    
+    .after .label {
+      background: #10b981;
+      color: white;
+    }
+    
+    /* Before styles */
+    .before {
+      background: #0F172A;
+      border: 1px solid #3E4C63;
+    }
+    
+    .before h3 {
+      background: linear-gradient(135deg, #4D96FF, #6C49B8 60%, #9B4DE3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .before p {
+      color: #94A3B8;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    
+    .before .sponsor-card {
+      background: linear-gradient(160deg, #0a1525, #0e2438);
+      border: 1px solid #3E4C63;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+    
+    .before .sponsor-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #F1F5F9;
+      margin-bottom: 0.3rem;
+    }
+    
+    .before .sponsor-details {
+      font-size: 0.75rem;
+      color: #94A3B8;
+      margin-bottom: 0.5rem;
+    }
+    
+    .before .sponsor-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: #4D96FF;
+      text-decoration: none;
+    }
+    
+    .before .menu-item {
+      display: block;
+      padding: 0.5rem 1rem;
+      color: #F1F5F9;
+      font-size: 0.85rem;
+      background: linear-gradient(160deg,#0a1525,#0e2438);
+      border: 1px solid #3E4C63;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+    }
+    
+    .before .button {
+      font: 600 .78rem 'Inter', system-ui, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .85rem 1.15rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4D96FF, #6C49B8 60%, #9B4DE3);
+      color: #F1F5F9;
+      border: none;
+      display: inline-block;
+      margin-top: 1rem;
+      text-decoration: none;
+    }
+    
+    /* After styles */
+    .after {
+      background: #1A2437;
+      border: 1px solid #465678;
+    }
+    
+    .after h3 {
+      background: linear-gradient(135deg, #5DA1FF, #9B56E3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 10px rgba(155, 86, 227, 0.3);
+    }
+    
+    .after p {
+      color: #B0BFD9;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    
+    .after .sponsor-card {
+      background: rgba(30, 58, 138, 0.2);
+      border: 1px solid rgba(93, 161, 255, 0.25);
+      padding: 1.2rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+      box-shadow: 0 3px 12px -3px rgba(0, 0, 0, 0.2);
+    }
+    
+    .after .sponsor-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+    }
+    
+    .after .sponsor-details {
+      font-size: 0.8rem;
+      color: #B0BFD9;
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+    
+    .after .sponsor-link {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      color: #5DA1FF;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.3rem 0.6rem;
+      background: rgba(93, 161, 255, 0.1);
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    
+    .after .sponsor-link:hover {
+      background: rgba(93, 161, 255, 0.2);
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+    
+    .after .menu-item {
+      display: block;
+      padding: 0.6rem 1rem;
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: #1A2437;
+      border: 1px solid #465678;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease;
+    }
+    
+    .after .menu-item:hover {
+      background: rgba(93, 161, 255, 0.15);
+      border-color: #5DA1FF;
+      transform: translateY(-2px);
+    }
+    
+    .after .button {
+      font: 600 .8rem 'Inter', system-ui, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .9rem 1.2rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #5DA1FF, #9B56E3);
+      color: #FFFFFF;
+      border: none;
+      display: inline-block;
+      margin-top: 1rem;
+      text-decoration: none;
+      box-shadow: 0 4px 18px -4px rgba(93, 161, 255, 0.45);
+      transition: all 0.2s ease;
+    }
+    
+    .after .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px -6px rgba(93, 161, 255, 0.65);
+    }
+    
+    .color-swatch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    
+    .swatch {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0.5rem;
+      font-size: 0.7rem;
+      font-family: monospace;
+      position: relative;
+    }
+    
+    .swatch-label {
+      position: absolute;
+      top: -25px;
+      left: 0;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #B0BFD9;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 2rem 0;
+      color: #B0BFD9;
+      font-size: 0.8rem;
+      border-top: 1px solid #243044;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Robotics Club Website Design Improvements</h1>
+    
+    <h2>Color Palette Comparison</h2>
+    
+    <div class="comparison">
+      <div class="card before">
+        <div class="label">BEFORE</div>
+        <h3>Original Color Palette</h3>
+        <p>The original dark blue theme with lower contrast between elements and text.</p>
+        
+        <div class="color-swatch">
+          <div class="swatch" style="background: #0F172A;">
+            <span class="swatch-label">Background</span>
+            #0F172A
+          </div>
+          <div class="swatch" style="background: #293548;">
+            <span class="swatch-label">Surface</span>
+            #293548
+          </div>
+          <div class="swatch" style="background: #3E4C63;">
+            <span class="swatch-label">Border</span>
+            #3E4C63
+          </div>
+          <div class="swatch" style="background: #F1F5F9; color: #0F172A;">
+            <span class="swatch-label">Text</span>
+            #F1F5F9
+          </div>
+          <div class="swatch" style="background: #94A3B8; color: #0F172A;">
+            <span class="swatch-label">Text Dim</span>
+            #94A3B8
+          </div>
+          <div class="swatch" style="background: #4D96FF; color: #0F172A;">
+            <span class="swatch-label">Primary</span>
+            #4D96FF
+          </div>
+        </div>
+      </div>
+      
+      <div class="card after">
+        <div class="label">AFTER</div>
+        <h3>Improved Color Palette</h3>
+        <p>Enhanced color palette with better contrast ratios and more distinct visual separation between elements.</p>
+        
+        <div class="color-swatch">
+          <div class="swatch" style="background: #0A1428;">
+            <span class="swatch-label">Background</span>
+            #0A1428
+          </div>
+          <div class="swatch" style="background: #1A2437;">
+            <span class="swatch-label">Surface</span>
+            #1A2437
+          </div>
+          <div class="swatch" style="background: #465678;">
+            <span class="swatch-label">Border</span>
+            #465678
+          </div>
+          <div class="swatch" style="background: #FFFFFF; color: #0A1428;">
+            <span class="swatch-label">Text</span>
+            #FFFFFF
+          </div>
+          <div class="swatch" style="background: #B0BFD9; color: #0A1428;">
+            <span class="swatch-label">Text Dim</span>
+            #B0BFD9
+          </div>
+          <div class="swatch" style="background: #5DA1FF; color: #0A1428;">
+            <span class="swatch-label">Primary</span>
+            #5DA1FF
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <h2>Sponsor Card Comparison</h2>
+    
+    <div class="comparison">
+      <div class="card before">
+        <div class="label">BEFORE</div>
+        <h3>Original Sponsor Card</h3>
+        <p>Lower contrast with semi-transparent background and less distinct elements.</p>
+        
+        <div class="sponsor-card">
+          <h4 class="sponsor-name">Shivam Eye Hospital</h4>
+          <div class="sponsor-details">Dr. Minesh H. Modi</div>
+          <a href="#" class="sponsor-link">shivameyehospital.me</a>
+        </div>
+      </div>
+      
+      <div class="card after">
+        <div class="label">AFTER</div>
+        <h3>Improved Sponsor Card</h3>
+        <p>Enhanced visibility with better contrast, clearer typography, and more distinct interactive elements.</p>
+        
+        <div class="sponsor-card">
+          <h4 class="sponsor-name">Shivam Eye Hospital</h4>
+          <div class="sponsor-details">Dr. Minesh H. Modi</div>
+          <a href="#" class="sponsor-link">shivameyehospital.me</a>
+        </div>
+      </div>
+    </div>
+    
+    <h2>Navigation/Dropdown Comparison</h2>
+    
+    <div class="comparison">
+      <div class="card before">
+        <div class="label">BEFORE</div>
+        <h3>Original Navigation Items</h3>
+        <p>Semi-transparent backgrounds with lower contrast and less visible interaction states.</p>
+        
+        <a href="#" class="menu-item">About Robotics Club</a>
+        <a href="#" class="menu-item">Core Members</a>
+        <a href="#" class="menu-item">Events & Competitions</a>
+      </div>
+      
+      <div class="card after">
+        <div class="label">AFTER</div>
+        <h3>Improved Navigation Items</h3>
+        <p>Solid backgrounds with better contrast, clearer visual boundaries, and enhanced interaction feedback.</p>
+        
+        <a href="#" class="menu-item">About Robotics Club</a>
+        <a href="#" class="menu-item">Core Members</a>
+        <a href="#" class="menu-item">Events & Competitions</a>
+      </div>
+    </div>
+    
+    <h2>Button Comparison</h2>
+    
+    <div class="comparison">
+      <div class="card before">
+        <div class="label">BEFORE</div>
+        <h3>Original Button</h3>
+        <p>Lower contrast gradient and less visible interaction states.</p>
+        
+        <a href="#" class="button">Explore</a>
+      </div>
+      
+      <div class="card after">
+        <div class="label">AFTER</div>
+        <h3>Improved Button</h3>
+        <p>Enhanced visibility with better contrast, clearer visual feedback, and improved hover effects.</p>
+        
+        <a href="#" class="button">Explore</a>
+      </div>
+    </div>
+    
+    <footer>
+      <p>Robotics Club Website Design Improvements &copy; 2023</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/**
+ * BEFORE: Design Tokens
+ */
+:root {
+  --grad-accent: linear-gradient(135deg, #4D96FF, #6C49B8 60%, #9B4DE3);
+  --c-bg: #0F172A;
+  --c-bg-alt: #1E293B;
+  --c-surface: #293548;
+  --c-border: #3E4C63;
+  --c-border-glow: #4D96FF;
+  --c-text: #F1F5F9;
+  --c-text-dim: #94A3B8;
+  --c-primary: #4D96FF;
+  --c-primary-soft: #1E3A8A;
+}
+
+/**
+ * AFTER: Improved Design Tokens
+ */
+:root {
+  --grad-accent: linear-gradient(135deg, #4D96FF, #9B56E3 50%, #9B4DE3);
+  --c-bg: #0A1428;
+  --c-bg-alt: #1A2437;
+  --c-surface: #243044;
+  --c-border: #465678;
+  --c-border-glow: #5DA1FF;
+  --c-text: #FFFFFF;
+  --c-text-dim: #B0BFD9;
+  --c-primary: #5DA1FF;
+  --c-primary-soft: #1E3A8A;
+  --line-height: 1.6;
+}
+
+/**
+ * BEFORE: Dropdown Menu
+ */
+.dropdown-menu {
+  background: linear-gradient(160deg,#0a1525,#0e2438);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 0.5rem 0;
+  min-width: 180px;
+  box-shadow: 0 6px 24px -6px rgba(77, 150, 255, .25);
+}
+
+.dropdown-item {
+  padding: 0.5rem 1rem;
+  color: var(--c-text);
+  font-size: 0.85rem;
+}
+
+/**
+ * AFTER: Improved Dropdown Menu
+ */
+.dropdown-menu {
+  background: #1A2437;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 0.6rem 0;
+  min-width: 200px;
+  box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.4), 0 2px 12px rgba(93, 161, 255, 0.15);
+}
+
+.dropdown-item {
+  padding: 0.6rem 1rem;
+  color: var(--c-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/**
+ * BEFORE: Sponsors Section
+ */
+.sponsors-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, #0a1525, #0e2438);
+  border: 1px solid var(--c-border);
+}
+
+.sponsor-link {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--c-primary);
+}
+
+/**
+ * AFTER: Improved Sponsors Section
+ */
+.sponsors-section {
+  margin: 2.5rem 0;
+  padding: 1.8rem;
+  background: #1A2437;
+  border: 1px solid var(--c-border);
+  box-shadow: 0 5px 20px -5px rgba(0, 0, 0, 0.3);
+}
+
+.sponsor-link {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--c-primary);
+  font-weight: 500;
+  padding: 0.3rem 0.6rem;
+  background: rgba(93, 161, 255, 0.1);
+  border-radius: 6px;
+}
+
+/**
+ * BEFORE: Section Heading
+ */
+.section-title {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/**
+ * AFTER: Improved Section Heading
+ */
+.section-title {
+  background: linear-gradient(135deg, #5DA1FF, #9B56E3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 10px rgba(155, 86, 227, 0.3);
+}
+
+/**
+ * BEFORE: Feature Card
+ */
+.feature {
+  background: linear-gradient(160deg, #0a1525, #0e2438);
+  border: 1px solid var(--c-border);
+  padding: 1.5rem;
+}
+
+.feature p {
+  color: var(--c-text-dim);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/**
+ * AFTER: Improved Feature Card
+ */
+.feature {
+  background: #1A2437;
+  border: 1px solid var(--c-border);
+  padding: 1.8rem;
+}
+
+.feature p {
+  color: var(--c-text);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}

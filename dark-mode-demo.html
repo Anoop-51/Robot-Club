@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode Visibility Improvements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Base styles */
+    :root {
+      --font-display: 'Orbitron', system-ui, sans-serif;
+      --font-base: 'Inter', system-ui, sans-serif;
+      --c-bg: #0a1428;
+      --c-bg-alt: #1A2437;
+      --c-text: #FFFFFF;
+      --c-text-dim: #B0BFD9;
+      --c-primary: #5DA1FF;
+      --c-border: #465678;
+      --rad: 16px;
+      --trans: 160ms cubic-bezier(.4,.2,.2,1);
+    }
+    
+    [data-theme='light'] {
+      --c-bg: #F8FAFC;
+      --c-bg-alt: #ffffff;
+      --c-text: #18253A;
+      --c-text-dim: #4B5875;
+      --c-primary: #1E63EB;
+      --c-border: #C0CDE0;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: var(--font-base);
+      background: var(--c-bg);
+      color: var(--c-text);
+      line-height: 1.6;
+      padding: 0;
+    }
+    
+    h1, h2, h3 {
+      font-family: var(--font-display);
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--c-primary);
+    }
+    
+    .subtitle {
+      color: var(--c-text-dim);
+      font-size: 1.1rem;
+    }
+    
+    .demo-section {
+      background: var(--c-bg-alt);
+      border-radius: var(--rad);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--c-border);
+    }
+    
+    h2 {
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+      color: var(--c-primary);
+    }
+    
+    .theme-toggle {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+      gap: 1rem;
+    }
+    
+    button {
+      font-family: var(--font-base);
+      background: var(--c-bg-alt);
+      color: var(--c-text);
+      border: 1px solid var(--c-border);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all var(--trans);
+    }
+    
+    button:hover {
+      border-color: var(--c-primary);
+      transform: translateY(-2px);
+    }
+    
+    /* Example Comparison Styles */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    
+    @media (max-width: 768px) {
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .comparison-item {
+      border: 1px solid var(--c-border);
+      border-radius: var(--rad);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .comparison-header {
+      padding: 0.8rem 1rem;
+      background: var(--c-bg);
+      border-bottom: 1px solid var(--c-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .comparison-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    .comparison-label {
+      font-size: 0.7rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+    
+    .before .comparison-label {
+      background: #F05252;
+      color: white;
+    }
+    
+    .after .comparison-label {
+      background: #0CA678;
+      color: white;
+    }
+    
+    .comparison-content {
+      padding: 1.5rem;
+    }
+    
+    /* Nav Demo */
+    .nav-demo {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: rgba(10, 20, 40, 0.8);
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+    }
+    
+    [data-theme='light'] .nav-demo {
+      background: rgba(255, 255, 255, 0.8);
+    }
+    
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    
+    .nav-link {
+      position: relative;
+      color: var(--c-text-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--trans);
+    }
+    
+    .nav-link:hover {
+      color: var(--c-text);
+    }
+    
+    /* Dropdown Demos */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 180px;
+      padding: 0.5rem 0;
+      border-radius: 12px;
+      margin-top: 0.5rem;
+      z-index: 10;
+    }
+    
+    .before .dropdown-menu {
+      background: linear-gradient(160deg,#0a1525,#0e2438);
+      border: 1px solid #3E4C63;
+      opacity: 0.8;
+    }
+    
+    .after .dropdown-menu {
+      background: #1A2437;
+      border: 1px solid #465678;
+      opacity: 1;
+    }
+    
+    [data-theme='light'] .before .dropdown-menu {
+      background: linear-gradient(160deg,#E2EEFF,#F0F7FF);
+      border: 1px solid #C0CDE0;
+    }
+    
+    [data-theme='light'] .after .dropdown-menu {
+      background: #FFFFFF;
+      border: 1px solid #D0DFEF;
+    }
+    
+    .dropdown-item {
+      display: block;
+      padding: 0.5rem 1rem;
+      color: var(--c-text);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    
+    .before .dropdown-item {
+      color: var(--c-text-dim);
+      font-weight: 400;
+    }
+    
+    .after .dropdown-item {
+      color: var(--c-text);
+      font-weight: 500;
+    }
+    
+    /* Mobile Menu Demo */
+    .mobile-menu {
+      width: 250px;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--c-border);
+      margin-top: 1rem;
+    }
+    
+    .before .mobile-menu {
+      background: #08111ccc;
+    }
+    
+    .after .mobile-menu {
+      background: #0A1428F2;
+    }
+    
+    [data-theme='light'] .before .mobile-menu {
+      background: #f8fafccc;
+    }
+    
+    [data-theme='light'] .after .mobile-menu {
+      background: #FFFFFFEE;
+    }
+    
+    .mobile-menu .nav-link {
+      display: block;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--c-border);
+    }
+    
+    /* Protected Section Demo */
+    .protected-demo {
+      height: 120px;
+      position: relative;
+      background: var(--c-bg-alt);
+      border-radius: 8px;
+      border: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--c-text-dim);
+    }
+    
+    .protected-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 8px;
+    }
+    
+    .before .protected-overlay {
+      background: rgba(30, 58, 138, 0.7);
+      color: #fff;
+    }
+    
+    .after .protected-overlay {
+      background: rgba(26, 36, 55, 0.9);
+      color: #FFFFFF;
+    }
+    
+    [data-theme='light'] .before .protected-overlay {
+      background: rgba(30, 58, 138, 0.5);
+      color: #fff;
+    }
+    
+    [data-theme='light'] .after .protected-overlay {
+      background: rgba(240, 247, 255, 0.9);
+      color: #18253A;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 2rem 0;
+      color: var(--c-text-dim);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Dark Mode Visibility Improvements</h1>
+      <p class="subtitle">Enhanced contrast and readability for the Robotics Club website</p>
+    </header>
+    
+    <div class="theme-toggle">
+      <button id="darkBtn">Dark Mode</button>
+      <button id="lightBtn">Light Mode</button>
+    </div>
+    
+    <div class="demo-section">
+      <h2>Dropdown Menu Visibility</h2>
+      <div class="comparison">
+        <div class="comparison-item before">
+          <div class="comparison-header">
+            <span class="comparison-title">Before</span>
+            <span class="comparison-label">Issue</span>
+          </div>
+          <div class="comparison-content">
+            <div class="nav-demo">
+              <div class="logo">Robotics Club</div>
+              <div class="nav-links">
+                <a href="#" class="nav-link">Home</a>
+                <div class="dropdown">
+                  <a href="#" class="nav-link">About Us</a>
+                  <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">About Robotics Club</a>
+                    <a href="#" class="dropdown-item">Core Members</a>
+                    <a href="#" class="dropdown-item">Events & Competitions</a>
+                  </div>
+                </div>
+                <a href="#" class="nav-link">Contact</a>
+              </div>
+            </div>
+            <p>Semi-transparent dropdown menu backgrounds make text difficult to read, especially against complex backgrounds.</p>
+          </div>
+        </div>
+        
+        <div class="comparison-item after">
+          <div class="comparison-header">
+            <span class="comparison-title">After</span>
+            <span class="comparison-label">Fixed</span>
+          </div>
+          <div class="comparison-content">
+            <div class="nav-demo">
+              <div class="logo">Robotics Club</div>
+              <div class="nav-links">
+                <a href="#" class="nav-link">Home</a>
+                <div class="dropdown">
+                  <a href="#" class="nav-link">About Us</a>
+                  <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">About Robotics Club</a>
+                    <a href="#" class="dropdown-item">Core Members</a>
+                    <a href="#" class="dropdown-item">Events & Competitions</a>
+                  </div>
+                </div>
+                <a href="#" class="nav-link">Contact</a>
+              </div>
+            </div>
+            <p>Solid background colors with appropriate contrast ensure dropdown menu text is clearly visible in both themes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="demo-section">
+      <h2>Mobile Menu Readability</h2>
+      <div class="comparison">
+        <div class="comparison-item before">
+          <div class="comparison-header">
+            <span class="comparison-title">Before</span>
+            <span class="comparison-label">Issue</span>
+          </div>
+          <div class="comparison-content">
+            <div class="mobile-menu">
+              <a href="#" class="nav-link">Home</a>
+              <a href="#" class="nav-link">About Us</a>
+              <a href="#" class="nav-link">Core Members</a>
+              <a href="#" class="nav-link">Events</a>
+              <a href="#" class="nav-link">Contact</a>
+            </div>
+            <p>Semi-transparent mobile menu background creates readability issues when menu items overlap with page content.</p>
+          </div>
+        </div>
+        
+        <div class="comparison-item after">
+          <div class="comparison-header">
+            <span class="comparison-title">After</span>
+            <span class="comparison-label">Fixed</span>
+          </div>
+          <div class="comparison-content">
+            <div class="mobile-menu">
+              <a href="#" class="nav-link">Home</a>
+              <a href="#" class="nav-link">About Us</a>
+              <a href="#" class="nav-link">Core Members</a>
+              <a href="#" class="nav-link">Events</a>
+              <a href="#" class="nav-link">Contact</a>
+            </div>
+            <p>More opaque background with proper contrast ensures mobile menu items remain readable regardless of underlying content.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="demo-section">
+      <h2>Protected Section Overlay</h2>
+      <div class="comparison">
+        <div class="comparison-item before">
+          <div class="comparison-header">
+            <span class="comparison-title">Before</span>
+            <span class="comparison-label">Issue</span>
+          </div>
+          <div class="comparison-content">
+            <div class="protected-demo">
+              Content requiring authentication
+              <div class="protected-overlay">
+                🔒 Authentication Required
+              </div>
+            </div>
+            <p>Protected section overlay lacks theme-specific styling, causing potential visibility issues in light mode.</p>
+          </div>
+        </div>
+        
+        <div class="comparison-item after">
+          <div class="comparison-header">
+            <span class="comparison-title">After</span>
+            <span class="comparison-label">Fixed</span>
+          </div>
+          <div class="comparison-content">
+            <div class="protected-demo">
+              Content requiring authentication
+              <div class="protected-overlay">
+                🔒 Authentication Required
+              </div>
+            </div>
+            <p>Theme-specific styling ensures authentication overlays maintain proper contrast in both dark and light modes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <p>Robotics Club | Future Innovation Hub</p>
+    </footer>
+  </div>
+  
+  <script>
+    // Simple theme toggle
+    const darkBtn = document.getElementById('darkBtn');
+    const lightBtn = document.getElementById('lightBtn');
+    
+    darkBtn.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    });
+    
+    lightBtn.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-theme', 'light');
+    });
+  </script>
+</body>
+</html>

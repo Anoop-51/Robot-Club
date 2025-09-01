@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Robotics Club | Future Innovation Hub</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Modern, futuristic robotics club portal for events, competitions, and team members.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* No-flash theme */
+    (()=>{try{
+      const pref=localStorage.getItem('rc-theme');
+      if(pref)document.documentElement.dataset.theme=pref;
+      else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';
+    }catch(e){}})();
+  </script>
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loading" class="loading">
+    <div class="loader-core">
+      <div class="ring"></div>
+      <div class="logo-sigil">RC</div>
+    </div>
+    <p class="loading-text">Initializing Interface…</p>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" aria-label="Homepage">
+        <span class="brand-logo">
+          <!-- FUTURISTIC LOGO -->
+          <svg class="logo-svg" viewBox="0 0 160 160" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradA" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#4D96FF"/>
+                <stop offset="55%" stop-color="#6C49B8"/>
+                <stop offset="100%" stop-color="#3B82F6"/>
+              </linearGradient>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#4D96FF" stop-opacity="0.9"/>
+                <stop offset="70%" stop-color="#4D96FF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="80" cy="80" r="72" fill="none" stroke="url(#gradA)" stroke-width="4"/>
+            <circle cx="80" cy="80" r="50" fill="url(#glow)" opacity=".25"/>
+            <path d="M40 110 62 50h12l16 38 16-38h12l22 60h-18l-12-36-16 36h-8l-16-36-12 36z"
+                  fill="none" stroke="url(#gradA)" stroke-width="6" stroke-linejoin="round"
+                  stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Robotics Club</span>
+      </a>
+      <nav class="nav-links" id="navMenu">
+        <div class="dropdown">
+          <a class="nav-link dropdown-toggle" href="#about">About Us</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="#about">About Robotics Club</a>
+            <a class="dropdown-item" href="#members" id="membersLink" data-auth-required="true">Core Members</a>
+            <a class="dropdown-item" href="#events" id="eventsLink" data-auth-required="true">Events & Competitions</a>
+            <a class="dropdown-item" id="otherClubsBtn" data-auth-required="true">Meet Our Other Clubs</a>
+          </div>
+        </div>
+        <a class="nav-link" href="#programming-languages">Programming Languages</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <button id="adminBtn" class="admin-btn" aria-label="Admin Access">👤</button>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="glow">Robotics</span> <span class="outline">Innovation</span>
+      </h1>
+      <p class="hero-sub">
+        Modern robotics engineering and innovation hub
+      </p>
+      <a href="#about" class="btn-primary">Explore</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section alt">
+    <div class="section-head">
+      <h2 class="section-title">Meet Our Robotics Club</h2>
+    </div>
+    <div class="about-content">
+      <div class="about-info">
+        <p>The Robotics Club at Future Innovation Hub is a thriving community of tech enthusiasts, engineers, and innovators. Our club focuses on designing, building, and programming robots for various competitions and real-world applications.</p>
+        <p>We provide hands-on experience with cutting-edge technology and foster a collaborative environment where students can develop technical skills, problem-solving abilities, and teamwork.</p>
+        
+        <!-- Sponsors & Partners Section -->
+        <div class="sponsors-section">
+          <h3 class="sponsors-title">Our Sponsors & Partners</h3>
+          <div class="sponsors-list">
+            <div class="sponsor-item">
+              <h4 class="sponsor-name">Shivam Eye Hospital</h4>
+              <p class="sponsor-details">Dr. Minesh H. Modi</p>
+              <a href="https://shivameyehospital.me" class="sponsor-link" target="_blank">shivameyehospital.me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-features">
+        <div class="feature">
+          <div class="feature-icon">🔧</div>
+          <h3>Technical Workshops</h3>
+          <p>Regular skill-building sessions on robotics fundamentals, programming, and design principles.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🏆</div>
+          <h3>Competitions</h3>
+          <p>Participate in local and national robotics competitions to challenge your skills.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💡</div>
+          <h3>Innovation Projects</h3>
+          <p>Work on real-world problems and develop innovative robotic solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Members -->
+  <section id="members" class="section">
+    <div class="section-head">
+      <h2 class="section-title">Core Members</h2>
+      <div class="section-actions">
+        <button class="btn-outline" id="refreshMembers" title="Re-sync">↻ Sync</button>
+        <button class="btn-ghost" id="openMemberForm">+ Add Member</button>
+      </div>
+    </div>
+    <div class="filters">
+      <input id="memberSearch" type="search" placeholder="Search members / roles / teams…" autocomplete="off">
+      <select id="teamFilter">
+        <option value="">All Teams</option>
+      </select>
+      <!-- Active members toggle -->
+      <label class="active-toggle">
+        <input type="checkbox" id="activeOnly">
+        <span>Active Only</span>
+      </label>
+      <!-- Items per page -->
+      <select id="memberPageSize" class="page-size-select">
+        <option value="20">20 per page</option>
+        <option value="50">50 per page</option>
+        <option value="100">100 per page</option>
+        <option value="200">200 per page</option>
+      </select>
+    </div>
+    <div id="membersGrid" class="cards-grid" aria-live="polite">
+      <!-- Member cards will be dynamically inserted here -->
+    </div>
+    <p id="noMembers" class="empty">No members found.</p>
+    <div id="membersPagination" class="pagination-container"></div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" class="section alt">
+    <div class="section-head">
+      <h2 class="section-title">Events & Competitions</h2>
+      <div class="section-actions">
+        <button class="btn-outline" id="refreshEvents" title="Re-sync">↻ Sync</button>
+        <button class="btn-ghost" id="openEventForm">+ Add Event</button>
+      </div>
+    </div>
+    <div class="filters">
+      <input id="eventSearch" type="search" placeholder="Search events / participants / teams…" autocomplete="off">
+      <select id="yearFilter">
+        <option value="">All Years</option>
+      </select>
+      <!-- Items per page -->
+      <select id="eventPageSize" class="page-size-select">
+        <option value="20">20 per page</option>
+        <option value="50">50 per page</option>
+        <option value="100">100 per page</option>
+        <option value="200">200 per page</option>
+      </select>
+    </div>
+    <div id="eventsList" class="timeline" aria-live="polite">
+      <!-- Event items will be dynamically inserted here -->
+    </div>
+    <p id="noEvents" class="empty">No events found.</p>
+    <div id="eventsPagination" class="pagination-container"></div>
+  </section>
+
+  <!-- Programming Languages -->
+  <section id="programming-languages" class="section">
+    <div class="section-head">
+      <h2 class="section-title">Programming Languages</h2>
+    </div>
+    <div class="lang-grid">
+      <!-- C Language -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C Programming Language" class="lang-logo">
+        <h3 class="lang-name">C</h3>
+        <p class="small">A powerful general-purpose programming language</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="c">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="c">Tutorials</button>
+        </div>
+      </div>
+      
+      <!-- C++ -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ Programming Language" class="lang-logo">
+        <h3 class="lang-name">C++</h3>
+        <p class="small">Object-oriented extension of C with modern features</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="cpp">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="cpp">Tutorials</button>
+        </div>
+      </div>
+      
+      <!-- Java -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java Programming Language" class="lang-logo">
+        <h3 class="lang-name">Java</h3>
+        <p class="small">Platform independent, object-oriented language</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="java">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="java">Tutorials</button>
+        </div>
+      </div>
+      
+      <!-- Python -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Programming Language" class="lang-logo">
+        <h3 class="lang-name">Python</h3>
+        <p class="small">High-level, interpreted programming language</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="python">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="python">Tutorials</button>
+        </div>
+      </div>
+      
+      <!-- HTML -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="lang-logo">
+        <h3 class="lang-name">HTML</h3>
+        <p class="small">Standard markup language for web pages</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="html">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="html">Tutorials</button>
+        </div>
+      </div>
+      
+      <!-- CSS -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="lang-logo">
+        <h3 class="lang-name">CSS</h3>
+        <p class="small">Style sheet language for web design</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="css">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="css">Tutorials</button>
+        </div>
+      </div>
+      
+      <!-- JavaScript -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="lang-logo">
+        <h3 class="lang-name">JavaScript</h3>
+        <p class="small">Programming language for dynamic web content</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="javascript">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="javascript">Tutorials</button>
+        </div>
+      </div>
+      
+      <!-- PHP -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" class="lang-logo">
+        <h3 class="lang-name">PHP</h3>
+        <p class="small">Server-side scripting language for web development</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="php">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="php">Tutorials</button>
+        </div>
+      </div>
+      
+      <!-- DBMS -->
+      <div class="lang-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original-wordmark.svg" alt="Database Management Systems" class="lang-logo">
+        <h3 class="lang-name">DBMS</h3>
+        <p class="small">Database Management Systems</p>
+        <div class="resource-links">
+          <button class="resource-btn books-btn" data-lang="dbms">Books</button>
+          <button class="resource-btn tutorials-btn" data-lang="dbms">Tutorials</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section alt">
+    <div class="section-head">
+      <h2 class="section-title">Connect</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-block">
+        <h3>About</h3>
+        <p>Our robotics club focuses on innovation in autonomous systems, drones, AI vision, and robotics competitions.</p>
+        <ul class="badge-row" id="techBadges">
+          <li>Robotics</li><li>AI</li><li>Engineering</li><li>Automation</li><li>Innovation</li>
+        </ul>
+      </div>
+      <form id="contactForm" class="contact-form" novalidate>
+        <h3>Quick Message</h3>
+        <input required name="name" placeholder="Name">
+        <input required name="email" type="email" placeholder="Email">
+        <textarea required name="msg" rows="4" placeholder="Message"></textarea>
+        <button class="btn-primary" type="submit">Send →</button>
+        <div id="contactStatus" class="form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal: Add Member -->
+  <dialog id="memberDialog" class="modal">
+    <form id="memberForm" method="dialog" class="modal-box">
+      <h3>Add Member</h3>
+      <input name="name" required placeholder="Full Name">
+      <input name="role" required placeholder="Role (e.g. Team Lead)">
+      <input name="team" placeholder="Team (e.g. AI, Drone)">
+      <input name="avatar" placeholder="Avatar URL (optional)">
+      <!-- Active checkbox -->
+      <label class="chk-line">
+        <input type="checkbox" name="active">
+        <span>Active Member</span>
+      </label>
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary">Save</button>
+        <button type="button" class="btn-outline" data-close>Cancel</button>
+      </div>
+      <div id="memberFormStatus" class="form-status"></div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Add Event -->
+  <dialog id="eventDialog" class="modal">
+    <form id="eventForm" method="dialog" class="modal-box">
+      <h3>Add Event</h3>
+      <input name="date" type="date" required>
+      <input name="name" required placeholder="Event Name">
+      <input name="team" placeholder="Team / Division">
+      <textarea name="participants" rows="2" placeholder="Participants (comma separated)"></textarea>
+      <textarea name="activeParticipants" rows="2" placeholder="Active Participants (subset, comma separated)"></textarea>
+      <textarea name="description" rows="3" placeholder="Description"></textarea>
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary">Save</button>
+        <button type="button" class="btn-outline" data-close>Cancel</button>
+      </div>
+      <div id="eventFormStatus" class="form-status"></div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Other Clubs -->
+  <dialog id="clubMembersModal" class="modal">
+    <div class="modal-box">
+      <h3>Meet Our Other Clubs</h3>
+      <p>Explore other clubs at our institution:</p>
+      
+      <div class="clubs-list">
+        <a href="#" class="club-link">
+          <div class="club-card">
+            <div class="club-icon">📚</div>
+            <h4>Literary Club</h4>
+            <p>For literature enthusiasts and creative writers</p>
+          </div>
+        </a>
+        
+        <a href="#" class="club-link">
+          <div class="club-card">
+            <div class="club-icon">🏀</div>
+            <h4>Sports Club</h4>
+            <p>Various sports teams and athletic activities</p>
+          </div>
+        </a>
+        
+        <a href="#" class="club-link">
+          <div class="club-card">
+            <div class="club-icon">🛩️</div>
+            <h4>Drone Club</h4>
+            <p>Design, build and fly innovative drones</p>
+          </div>
+        </a>
+        
+        <a href="#" class="club-link">
+          <div class="club-card">
+            <div class="club-icon">🎭</div>
+            <h4>Cultural Club</h4>
+            <p>Dance, music, drama and cultural events</p>
+          </div>
+        </a>
+      </div>
+      
+      <div class="modal-actions">
+        <button class="btn-outline modal-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+  
+  <!-- Modal: Admin Authentication -->
+  <dialog id="passwordModal" class="modal">
+    <form id="passwordForm" class="modal-box">
+      <h3>Admin Authentication</h3>
+      <p>Enter password to access admin features</p>
+      <input type="password" id="adminPassword" placeholder="Enter password" required>
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary" id="verifyButton">Verify</button>
+        <button type="button" class="btn-outline modal-close">Cancel</button>
+      </div>
+      <div id="passwordStatus" class="form-status"></div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Resources -->
+  <dialog id="resourceModal" class="modal">
+    <div class="modal-box">
+      <h3 id="resourceTitle">Resources</h3>
+      <div id="resourceContent">
+        <!-- Resource content will be dynamically inserted here -->
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost modal-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© <span id="year"></span> Robotics Club • All Rights Reserved</p>
+  </footer>
+
+  <button id="backTop" aria-label="Back to top" class="back-top">↑</button>
+
+  <!-- Single script file includes all functionality -->
+  <script src="script.js" defer></script>
+</body>
+</html>

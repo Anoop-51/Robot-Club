@@ -1,0 +1,249 @@
+/* 
+ * Dark Mode Enhancement - Robotics Club Website
+ * This stylesheet includes specific improvements for dark mode menu and text visibility
+ */
+
+/* Design Tokens - Enhanced for better contrast and readability */
+:root {
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-base: 'Inter', system-ui, sans-serif;
+  --grad-accent: linear-gradient(135deg, #4D96FF, #9B56E3 50%, #9B4DE3);
+  --c-bg: #0a1428;
+  --c-bg-alt: #1A2437;
+  --c-surface: #243044;
+  --c-border: #465678;
+  --c-border-glow: #5DA1FF;
+  --c-text: #FFFFFF;
+  --c-text-dim: #B0BFD9;
+  --c-primary: #5DA1FF;
+  --c-primary-soft: #1E3A8A;
+  --c-warn: #F7B03D;
+  --c-danger: #F05252;
+  --rad: 16px;
+  --shadow: 0 4px 20px -4px rgba(77, 150, 255, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.6);
+  --trans: 160ms cubic-bezier(.4,.2,.2,1);
+  --blur: saturate(140%) blur(10px);
+  --maxw: 1240px;
+  --line-height: 1.6;
+}
+
+/* Light Theme - Ensure proper contrast for all elements */
+[data-theme='light'] {
+  --c-bg: #F8FAFC;
+  --c-bg-alt: #ffffff;
+  --c-surface: #EEF2F7;
+  --c-border: #C0CDE0;
+  --c-text: #18253A;
+  --c-text-dim: #4B5875;
+  --c-primary: #1E63EB;
+  --c-primary-soft: #DBE9FF;
+  --shadow: 0 4px 18px -4px rgba(37, 99, 235, 0.20), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
+}
+
+/* Global Link Styles - Ensure visibility in both themes */
+a { 
+  color: var(--c-primary); 
+  text-decoration: none; 
+  transition: all var(--trans); 
+}
+
+a:hover { 
+  color: #7ABBFF; 
+  text-decoration: underline; 
+}
+
+/* Dropdown styling - Improved visibility for dark mode */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle:after {
+  content: "▼";
+  font-size: 0.5rem;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+/* Enhanced dropdown menu background for better visibility in dark mode */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #1A2437; /* Solid color instead of gradient for better readability */
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 0.6rem 0;
+  min-width: 200px;
+  box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.4), 0 2px 12px rgba(93, 161, 255, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 1100;
+}
+
+/* Light theme dropdown menu adjustments */
+[data-theme='light'] .dropdown-menu {
+  background: #FFFFFF;
+  border: 1px solid #D0DFEF;
+  box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Enhanced dropdown item for better visibility */
+.dropdown-item {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: var(--c-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+/* Light theme dropdown item color adjustment */
+[data-theme='light'] .dropdown-item {
+  color: var(--c-text);
+}
+
+/* Improved hover state for dropdown items with better contrast */
+.dropdown-item:hover {
+  background: rgba(93, 161, 255, 0.15);
+  text-decoration: none;
+}
+
+[data-theme='light'] .dropdown-item:hover {
+  background: rgba(30, 99, 235, 0.1);
+}
+
+/* Enhanced mobile menu background - Fix for semi-transparent background */
+@media (max-width:840px){
+  .nav-links { 
+    position: fixed; 
+    top: 66px; 
+    right: 0; 
+    flex-direction: column; 
+    background: #0A1428F2; /* More solid background for better readability */
+    padding: 1.2rem 1.4rem; 
+    min-width: 200px; 
+    border-left: 1px solid var(--c-border); 
+    transform: translateX(110%); 
+    transition: transform var(--trans); 
+    backdrop-filter: var(--blur);
+  }
+  
+  /* Light theme mobile menu adjustment */
+  [data-theme='light'] .nav-links {
+    background: #FFFFFFEE;
+    border-left: 1px solid #D0DFEF;
+  }
+}
+
+/* Ensure dark/light mode theme button maintains proper contrast */
+.theme-btn {
+  background: var(--c-surface); 
+  border: 1px solid var(--c-border);
+  width: 42px; 
+  height: 42px; 
+  border-radius: 14px;
+  display: grid; 
+  place-items: center;
+  font-size: 1.1rem; 
+  transition: background var(--trans), border-color var(--trans), transform var(--trans);
+}
+
+.theme-btn:hover { 
+  border-color: var(--c-primary); 
+  background: #2A3A54; 
+  transform: translateY(-2px); 
+}
+
+[data-theme='light'] .theme-btn:hover {
+  background: #D9E8FF;
+}
+
+/* Fix for admin button visibility */
+.admin-btn {
+  background: linear-gradient(135deg, #1E293B, #293548);
+  border: 1px solid var(--c-border);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  transition: background var(--trans), border-color var(--trans), transform var(--trans);
+}
+
+.admin-btn:hover {
+  border-color: var(--c-primary);
+  background: #2A3A54;
+  transform: translateY(-2px);
+}
+
+[data-theme='light'] .admin-btn {
+  background: linear-gradient(135deg, #E2EEFF, #F0F7FF);
+}
+
+[data-theme='light'] .admin-btn:hover {
+  background: #D9E8FF;
+}
+
+/* Ensure proper visibility for protected sections */
+.protected-section::before {
+  content: "🔒 Authentication Required";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  background: rgba(26, 36, 55, 0.9);
+  color: #FFFFFF;
+  padding: 1.5rem 2.5rem;
+  border-radius: var(--rad);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  filter: none;
+  pointer-events: auto;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='light'] .protected-section::before {
+  background: rgba(240, 247, 255, 0.9);
+  color: #18253A;
+  box-shadow: 0 10px 30px -10px rgba(30, 58, 138, 0.2);
+}
+
+/* Navigation link text visibility improvement */
+.nav-link { 
+  position: relative; 
+  font-weight: 600; /* Increased from 500 for better visibility */
+  color: var(--c-text-dim); 
+  font-size: .9rem; 
+  letter-spacing: .05em; 
+}
+
+.nav-link:hover, 
+.nav-link.active { 
+  color: var(--c-text); 
+  text-decoration: none;
+}
+
+/* Fixed modal backdrop for both themes */
+.modal::backdrop {
+  background: rgba(3, 10, 18, .75); 
+  backdrop-filter: blur(8px);
+}
+
+[data-theme='light'] .modal::backdrop {
+  background: rgba(240, 247, 255, .65);
+  backdrop-filter: blur(8px);
+}
